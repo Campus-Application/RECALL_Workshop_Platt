@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QR-Code Generator</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>QR-Code</h1>
+    <p>Scanne diesen QR-Code. <br/>Sie öffnet die Webseite von:</p>
+    <h4>NAME</h4>
+
+    <div id="qrcode"></div>
+
+    <div id="url"></div>
+</div>
+
+<script>
+    // Aktuelle URL ermitteln
+    const currentURL = window.location.href;
+
+    // URL anzeigen
+    document.getElementById("url").textContent = currentURL;
+
+    // QR-Code generieren
+    const qr = new QRCode(document.getElementById("qrcode"), {
+        text: currentURL,
+        width: 250,
+        height: 250,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+</script>
+
+</body>
+</html>
